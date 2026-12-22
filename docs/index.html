@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>值物 WorthIt — 资产清单、订阅管家与速比价工作台</title>
+  <meta
+    name="description"
+    content="值物（WorthIt）是一款本地优先的个人资产 TCO 折旧、订阅账单追踪、三段式速比价与购买力换算应用，原生适配 Android 与 Windows 桌面端。"
+  />
+  <meta property="og:title" content="值物 WorthIt — 看见每一件物品的真实成本" />
+  <meta
+    property="og:description"
+    content="本地优先的个人资产清单、多币种订阅管家、三段式速比价工作台与 Windows 桌面端。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qim777.github.io/worthitem/" />
+  <meta property="og:image" content="https://qim777.github.io/worthitem/assets/shots/desktop-assets-light.png" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-zh="跳至正文" data-en="Skip to content">跳至正文</a>
+
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand-link" href="./">
+        <img class="brand-icon" src="assets/app-icon.png" width="30" height="30" alt="" />
+        <span>值物</span>
+        <span class="brand-sub">WorthIt</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#assets" data-zh="资产 ROI" data-en="Assets">资产 ROI</a>
+        <a href="#subscriptions" data-zh="订阅账单" data-en="Subscriptions">订阅账单</a>
+        <a href="#compare" data-zh="速比价" data-en="Compare">速比价</a>
+        <a href="#desktop" data-zh="桌面端" data-en="Desktop">桌面端</a>
+        <a href="#privacy" data-zh="隐私安全" data-en="Privacy">隐私安全</a>
+        <a href="#download" data-zh="下载" data-en="Download">下载</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch to English">EN</button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="切换浅色或深色主题">
+          <span class="icon-sun" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="sr-only" data-zh="切换明暗主题" data-en="Toggle color scheme">切换明暗主题</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#download" data-zh="下载" data-en="Get App">下载</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" data-enter>
+      <div class="wrap">
+        <div class="hero-top">
+          <a class="release-pill tabular" href="#download">
+            <span class="release-dot" aria-hidden="true"></span>
+            <span data-release-version>v1.31.0</span>
+            <span aria-hidden="true">·</span>
+            <span data-zh="Android &amp; Windows 全球版现已发布" data-en="Global Release for Android &amp; Windows">Android &amp; Windows 全球版现已发布</span>
+          </a>
+
+          <h1 data-zh="看见每一件物品的真实日均成本" data-en="See the real daily cost of everything you own">
+            看见每一件物品的真实日均成本
+          </h1>
+
+          <p
+            class="hero-lead"
+            data-zh="值物（WorthIt）将资产 TCO 折旧、多币种订阅账单与三段式速比价融于一体。本地优先、跨端原生，让每一次购买决策都有数可依。"
+            data-en="WorthIt combines personal asset TCO tracking, multi-currency subscriptions, and unit-price comparison in one local-first app built natively for Android and Windows."
+          >
+            值物（WorthIt）将资产 TCO 折旧、多币种订阅账单与三段式速比价融于一体。本地优先、跨端原生，让每一次购买决策都有数可依。
+          </p>
+
+          <div class="hero-cta">
+            <a id="hero-primary-dl" class="btn btn-primary" href="#download">立即免费下载</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/qim777/worthitem/releases/latest"
+              target="_blank"
+              rel="noopener"
+              data-zh="查看 GitHub Releases"
+              data-en="View GitHub Releases"
+            >
+              查看 GitHub Releases
+            </a>
+          </div>
+
+          <p
+            class="hero-meta tabular"
+            data-zh="默认完全离线 · 免强制登录 · 内置中英双语与浅/深色适配"
+            data-en="100% Offline-First · No Forced Sign-In · Built-in Bilingual &amp; Dark Mode"
+          >
+            默认完全离线 · 免强制登录 · 内置中英双语与浅/深色适配
+          </p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="device-desktop">
+            <img
+              src="assets/shots/desktop-assets-light.png"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+              alt="值物 Windows 桌面端资产清单工作台界面"
+            />
+          </div>
+          <div class="device-mobile-overlay">
+            <img
+              src="assets/shots/mobile-assets-light.png"
+              width="390"
+              height="844"
+              fetchpriority="high"
+              alt="值物移动端资产清单首页界面"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 1: Asset TCO & Lifecycle -->
+    <section class="band" id="assets">
+      <div class="wrap split-grid">
+        <div class="split-copy">
+          <div class="section-kicker" data-zh="01 · 资产清单与 TCO" data-en="01 · Asset TCO &amp; ROI">01 · 资产清单与 TCO</div>
+          <h2 class="section-title" data-zh="不只记买价，算清全生命周期的真实投入" data-en="Track total cost of ownership, not just the sticker price">
+            不只记买价，算清全生命周期的真实投入
+          </h2>
+          <p
+            class="section-desc"
+            data-zh="把购入原价、延保、配件、维修等衍生支出纳入同一笔 TCO 账本，一键打卡即可看到单次使用成本持续走低。"
+            data-en="Fold purchase price, extended warranties, accessories, and repairs into a single TCO ledger. Tap +1 each time you use an item and watch cost-per-use drop."
+          >
+            把购入原价、延保、配件、维修等衍生支出纳入同一笔 TCO 账本，一键打卡即可看到单次使用成本持续走低。
+          </p>
+          <ul class="feature-bullets">
+            <li>
+              <span class="bullet-mark" aria-hidden="true">✓</span>
+              <span data-zh="实时计算总投入 TCO、单次成本、日均摊销与目标回本进度条" data-en="Live TCO, cost-per-use, daily amortization, and payback progress bar">
+                实时计算总投入 TCO、单次成本、日均摊销与目标回本进度条
+              </span>
+            </li>
+            <li>
+              <span class="bullet-mark" aria-hidden="true">✓</span>
+              <span data-zh="支持在保倒计时、二手估值、每日固定自动计次与转卖/退役处置" data-en="Warranty countdowns, resale valuation, auto daily counts, and sold/retired lifecycle">
+                支持在保倒计时、二手估值、每日固定自动计次与转卖/退役处置
+              </span>
+            </li>
+            <li>
+              <span class="bullet-mark" aria-hidden="true">✓</span>
+              <span data-zh="内置 3,200+ 品牌矢量图标与自定义高清封面裁剪" data-en="3,200+ crisp vector brand icons and built-in photo cropping">
+                内置 3,200+ 品牌矢量图标与自定义高清封面裁剪
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="split-visual phone-stage">
+          <div class="phone-frame">
+            <img
+              src="assets/shots/mobile-asset-detail.png"
+              width="390"
+              height="844"
+              loading="lazy"
+              alt="值物资产详情页，展示总投入 TCO、回本进度与衍生支出明细"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 2: Subscriptions -->
+    <section class="band" id="subscriptions">
+      <div class="wrap split-grid reverse">
+        <div class="split-copy">
+          <div class="section-kicker" data-zh="02 · 订阅管家" data-en="02 · Subscriptions">02 · 订阅管家</div>
+          <h2 class="section-title" data-zh="终结吃灰的连续包月，跨币种账单一目了然" data-en="Keep every recurring bill visible across currencies">
+            终结吃灰的连续包月，跨币种账单一目了然
+          </h2>
+          <p
+            class="section-desc"
+            data-zh="无论是按月计费的 AI 工具还是家庭组拼车的流媒体，自动折算每月固定开销与全年预估，临近扣款提前提醒。"
+            data-en="From USD AI subscriptions to shared family plans, WorthIt converts currencies automatically, calculates your real share, and warns you before renewal."
+          >
+            无论是按月计费的 AI 工具还是家庭组拼车的流媒体，自动折算每月固定开销与全年预估，临近扣款提前提醒。
+          </p>
+          <ul class="feature-bullets">
+            <li>
+              <span class="bullet-mark" aria-hidden="true">✓</span>
+              <span data-zh="支持周付/月付/季付/半年/年付与固定账单日防漂移" data-en="Weekly to yearly billing periods with anchor-day protection">
+                支持周付/月付/季付/半年/年付与固定账单日防漂移
+              </span>
+            </li>
+            <li>
+              <span class="bullet-mark" aria-hidden="true">✓</span>
+              <span data-zh="多币种自动汇率换算，美元/欧元/日元订阅实时折合本币" data-en="Automatic multi-currency FX conversion into your primary reporting currency">
+                多币种自动汇率换算，美元/欧元/日元订阅实时折合本币
+              </span>
+            </li>
+            <li>
+              <span class="bullet-mark" aria-hidden="true">✓</span>
+              <span data-zh="家庭组/多人合租按车位自动均摊，只统计你实际承担的部分" data-en="Family &amp; shared-seat splitting that counts only your actual share">
+                家庭组/多人合租按车位自动均摊，只统计你实际承担的部分
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="split-visual phone-stage">
+          <div class="phone-frame">
+            <img
+              src="assets/shots/mobile-subscriptions.png"
+              width="390"
+              height="844"
+              loading="lazy"
+              alt="值物订阅管理页，展示月度固定支出、多币种折算与即将到期提醒"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 3: Quick Compare & Purchasing Power -->
+    <section class="band" id="compare">
+      <div class="wrap split-grid">
+        <div class="split-copy">
+          <div class="section-kicker" data-zh="03 · 三段式比价工作台" data-en="03 · Smart Compare Workbench">03 · 三段式比价工作台</div>
+          <h2 class="section-title" data-zh="拆穿复杂满减赠品，也换算出钱的真实分量" data-en="Cut through promo math and translate prices into real life">
+            拆穿复杂满减赠品，也换算出钱的真实分量
+          </h2>
+          <p
+            class="section-desc"
+            data-zh="全新三段式工作台覆盖「购买力比价 / 临时速比价 / 市场行情」：大促凑单秒算单价，也能把预算换算成工时、黄金或咖啡杯数。"
+            data-en="Switch seamlessly between Purchasing Power, Quick Unit-Price Compare, and Market templates—normalize ml/L, g/kg, coupons, and bonus packs in seconds."
+          >
+            全新三段式工作台覆盖「购买力比价 / 临时速比价 / 市场行情」：大促凑单秒算单价，也能把预算换算成工时、黄金或咖啡杯数。
+          </p>
+          <ul class="feature-bullets">
+            <li>
+              <span class="bullet-mark emerald" aria-hidden="true">✓</span>
+              <span data-zh="同物比单价：自动换算 ml/L、g/斤/kg、抽/张/片，叠加券减、折扣、运费与买赠直接给出「最划算」结论" data-en="Unit-price mode normalizes ml/L, g/kg, sheets, coupons, shipping, and bonus packs with an instant Best Value verdict">
+                同物比单价：自动换算 ml/L、g/斤/kg、抽/张/片，叠加券减、折扣、运费与买赠直接给出「最划算」结论
+              </span>
+            </li>
+            <li>
+              <span class="bullet-mark emerald" aria-hidden="true">✓</span>
+              <span data-zh="粘贴电商分享口令自动提取价格与规格，并支持多品按日均成本 PK" data-en="Paste shopping links to auto-extract price &amp; spec, or run multi-item daily-cost PK">
+                粘贴电商分享口令自动提取价格与规格，并支持多品按日均成本 PK
+              </span>
+            </li>
+            <li>
+              <span class="bullet-mark emerald" aria-hidden="true">✓</span>
+              <span data-zh="购买力锚点：把 ¥1,999 直观换算成需工作几天、几克黄金或几杯饮品" data-en="Purchasing power anchors convert any budget into work days, gold grams, or daily staples">
+                购买力锚点：把 ¥1,999 直观换算成需工作几天、几克黄金或几杯饮品
+              </span>
+            </li>
+          </ul>
+        </div>
+        <div class="split-visual phone-pair">
+          <div class="phone-frame">
+            <img
+              src="assets/shots/mobile-quick-compare.png"
+              width="390"
+              height="844"
+              loading="lazy"
+              alt="值物临时速比价界面，展示最划算结论卡片与券减赠品折算"
+            />
+          </div>
+          <div class="phone-frame offset">
+            <img
+              src="assets/shots/mobile-compare-power.png"
+              width="390"
+              height="844"
+              loading="lazy"
+              alt="值物购买力比价界面，展示预算换算成工时、股票、黄金与饮品"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature 4: Dark Band — Insights + Windows Desktop Workbench -->
+    <section class="band band-dark" id="desktop">
+      <div class="wrap">
+        <div class="split-grid" style="margin-bottom: clamp(3rem, 7dvh, 5rem);">
+          <div class="split-copy">
+            <div class="section-kicker" data-zh="04 · 暗黑洞察与桌面工作台" data-en="04 · Dark Insights &amp; Desktop Workbench">
+              04 · 暗黑洞察与桌面工作台
+            </div>
+            <h2 class="section-title" data-zh="手机随手记，电脑端深度复盘与 AI 联动" data-en="Quick on mobile, built for deep work on Windows">
+              手机随手记，电脑端深度复盘与 AI 联动
+            </h2>
+            <p
+              class="section-desc"
+              data-zh="不是简单的移动端拉伸：Windows 端配备侧边栏、宽屏双栏速比价工作台与快捷键，更内置本地回环 MCP Server，让 AI 助手直接读取你的个人清单。"
+              data-en="Not a stretched mobile screen: Windows gets a widescreen sidebar, 2-column compare workbench, Ctrl+F search, and a local loopback MCP Server for AI tools."
+            >
+              不是简单的移动端拉伸：Windows 端配备侧边栏、宽屏双栏速比价工作台与快捷键，更内置本地回环 MCP Server，让 AI 助手直接读取你的个人清单。
+            </p>
+            <ul class="feature-bullets">
+              <li>
+                <span class="bullet-mark" aria-hidden="true">✓</span>
+                <span data-zh="日历热力图 + 月度账单 + 高频使用排行，深浅色全链路手工调校" data-en="Activity calendar heatmap, monthly bills, and top-used rankings tuned for dark mode">
+                  日历热力图 + 月度账单 + 高频使用排行，深浅色全链路手工调校
+                </span>
+              </li>
+              <li>
+                <span class="bullet-mark" aria-hidden="true">✓</span>
+                <span data-zh="Windows 绿色便携包开箱即用，支持全局键盘快捷键与自适应宽屏布局" data-en="Portable Windows x64 zip needs no installer, with keyboard shortcuts and fluid layouts">
+                  Windows 绿色便携包开箱即用，支持全局键盘快捷键与自适应宽屏布局
+                </span>
+              </li>
+              <li>
+                <span class="bullet-mark" aria-hidden="true">✓</span>
+                <span data-zh="内置本地 MCP Server（仅监听 127.0.0.1），可安全接入 Claude Desktop / Cursor" data-en="Built-in loopback MCP Server (127.0.0.1 only) ready for Claude Desktop &amp; Cursor">
+                  内置本地 MCP Server（仅监听 127.0.0.1），可安全接入 Claude Desktop / Cursor
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="split-visual phone-stage">
+            <div class="phone-frame">
+              <img
+                src="assets/shots/mobile-insights-dark.png"
+                width="390"
+                height="844"
+                loading="lazy"
+                alt="值物深色模式洞察日历与高频使用分析界面"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="desktop-showcase-frame">
+          <img
+            src="assets/shots/desktop-compare-dark.png"
+            width="1280"
+            height="800"
+            loading="lazy"
+            alt="值物 Windows 桌面端深色双栏速比价工作台"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Trust -->
+    <section class="band" id="privacy">
+      <div class="wrap">
+        <div class="section-header-center">
+          <div class="section-kicker" data-zh="05 · 隐私与工程规范" data-en="05 · Local-First &amp; Privacy">05 · 隐私与工程规范</div>
+          <h2 class="section-title" data-zh="你的消费数据，只属于你自己" data-en="Your financial records stay under your control">
+            你的消费数据，只属于你自己
+          </h2>
+          <p
+            class="section-desc"
+            data-zh="无强制登录、无广告追踪，所有云端能力与权限均为按需启用。"
+            data-en="No forced account, no ad tracking. Network features and permissions stay off until you explicitly enable them."
+          >
+            无强制登录、无广告追踪，所有云端能力与权限均为按需启用。
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 data-zh="本地优先离线可用" data-en="Local-First Offline">本地优先离线可用</h3>
+            <p data-zh="不注册账号也能使用完整核心功能，所有资产、订阅与比价数据默认保存在本机。" data-en="Every core feature works completely offline without creating an account.">
+              不注册账号也能使用完整核心功能，所有资产、订阅与比价数据默认保存在本机。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+              </svg>
+            </div>
+            <h3 data-zh="云同步 &amp; WebDAV 自托管" data-en="Cloud Sync &amp; WebDAV">云同步 &amp; WebDAV 自托管</h3>
+            <p data-zh="可按需开启云端多端同步，或直接配置坚果云 / Nextcloud 等自有 WebDAV 网盘备份。" data-en="Opt in to cloud sync across devices, or back up directly to your own WebDAV server.">
+              可按需开启云端多端同步，或直接配置坚果云 / Nextcloud 等自有 WebDAV 网盘备份。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path>
+                <path d="m21 2-9.6 9.6"></path>
+                <circle cx="7.5" cy="15.5" r="5.5"></circle>
+              </svg>
+            </div>
+            <h3 data-zh="原生密码管理器 Autofill" data-en="Password Manager Autofill">原生密码管理器 Autofill</h3>
+            <p data-zh="登录、注册与 WebDAV 表单全面遵循系统 Autofill 规范，支持 Bitwarden / 1Password / 系统密码本一键填充。" data-en="Auth and WebDAV forms follow native Autofill standards for Bitwarden, 1Password, and system vaults.">
+              登录、注册与 WebDAV 表单全面遵循系统 Autofill 规范，支持 Bitwarden / 1Password / 系统密码本一键填充。
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" x2="12" y1="15" y2="3"></line>
+              </svg>
+            </div>
+            <h3 data-zh="一键导出与账号注销" data-en="JSON Export &amp; Deletion">一键导出与账号注销</h3>
+            <p data-zh="支持随时导出完整 JSON 备份文件，并内置云端账号彻底删除入口，不绑定、不锁定数据。" data-en="Export full versioned JSON backups anytime and permanently delete cloud accounts in-app.">
+              支持随时导出完整 JSON 备份文件，并内置云端账号彻底删除入口，不绑定、不锁定数据。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Center -->
+    <section class="band" id="download">
+      <div class="wrap">
+        <div class="section-header-center">
+          <div class="section-kicker" data-zh="06 · 获取安装包" data-en="06 · Download">06 · 获取安装包</div>
+          <h2 class="section-title">
+            <span data-zh="下载 值物 WorthIt" data-en="Download WorthIt">下载 值物 WorthIt</span>
+            <span class="tabular" data-release-version>v1.31.0</span>
+          </h2>
+          <p
+            class="section-desc"
+            data-zh="安装包由 GitHub Releases 自动同步。应用内置中 / 英双语，安装后可在设置中自由切换语言与币种。"
+            data-en="Synced automatically from GitHub Releases. Built-in Chinese &amp; English UI with customizable reporting currency."
+          >
+            安装包由 GitHub Releases 自动同步。应用内置中 / 英双语，安装后可在设置中自由切换语言与币种。
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-panel recommended" id="panel-android">
+            <div class="panel-head">
+              <h3 class="panel-title">Android APK</h3>
+              <span class="badge emerald" data-zh="Android 8.0+" data-en="Android 8.0+">Android 8.0+</span>
+            </div>
+
+            <div class="asset-list">
+              <a id="dl-arm64" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+                <div class="asset-info">
+                  <div class="asset-name">
+                    <span>ARM64 (arm64-v8a)</span>
+                    <span class="badge" data-zh="主流手机推荐" data-en="Recommended">主流手机推荐</span>
+                  </div>
+                  <div class="asset-meta tabular" data-asset-size>app-arm64-v8a-global-release.apk</div>
+                </div>
+                <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
+              </a>
+
+              <a id="dl-universal" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+                <div class="asset-info">
+                  <div class="asset-name" data-zh="全架构通用包 (Universal)" data-en="Universal APK (All ABIs)">
+                    全架构通用包 (Universal)
+                  </div>
+                  <div class="asset-meta tabular" data-asset-size>app-global-release.apk</div>
+                </div>
+                <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
+              </a>
+
+              <a id="dl-v7a" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+                <div class="asset-info">
+                  <div class="asset-name">ARMv7 (armeabi-v7a)</div>
+                  <div class="asset-meta tabular" data-asset-size>app-armeabi-v7a-global-release.apk</div>
+                </div>
+                <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
+              </a>
+
+              <a id="dl-x64" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+                <div class="asset-info">
+                  <div class="asset-name">x86_64 (Emulator / Tablet)</div>
+                  <div class="asset-meta tabular" data-asset-size>app-x86_64-global-release.apk</div>
+                </div>
+                <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-panel" id="panel-windows">
+            <div class="panel-head">
+              <h3 class="panel-title">Windows Desktop</h3>
+              <span class="badge" data-zh="Windows 10 / 11 (x64)" data-en="Windows 10 / 11 (x64)">Windows 10 / 11 (x64)</span>
+            </div>
+
+            <div class="asset-list">
+              <a id="dl-win" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+                <div class="asset-info">
+                  <div class="asset-name">
+                    <span data-zh="Windows x64 绿色便携版 (.zip)" data-en="Windows x64 Portable (.zip)">
+                      Windows x64 绿色便携版 (.zip)
+                    </span>
+                    <span class="badge emerald" data-zh="免安装" data-en="Portable">免安装</span>
+                  </div>
+                  <div class="asset-meta tabular" data-asset-size>WorthIt-1.31.0-windows-x64.zip</div>
+                </div>
+                <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
+              </a>
+            </div>
+
+            <p
+              class="asset-meta"
+              style="margin: 0; line-height: 1.65;"
+              data-zh="使用说明：下载后请将压缩包完整解压到单独文件夹（不要在压缩包预览中直接双击），运行目录内的 fistflutterapp.exe 即可使用。所有运行时依赖均已打包在内。"
+              data-en="How to run: Extract the entire zip archive into a folder and launch fistflutterapp.exe. All required runtime DLLs and assets are bundled inside."
+            >
+              使用说明：下载后请将压缩包完整解压到单独文件夹（不要在压缩包预览中直接双击），运行目录内的 fistflutterapp.exe 即可使用。所有运行时依赖均已打包在内。
+            </p>
+          </div>
+        </div>
+
+        <div class="release-notes-box">
+          <div class="tabular">
+            <strong data-zh="当前版本：" data-en="Latest release: ">当前版本：</strong>
+            <span data-release-version>v1.31.0</span>
+            <span id="release-date" style="margin-left: 0.5rem;"></span>
+          </div>
+          <a
+            href="https://github.com/qim777/worthitem/releases"
+            target="_blank"
+            rel="noopener"
+            style="color: var(--brand); font-weight: 600;"
+            data-zh="查看全部历史版本与更新日志 →"
+            data-en="Browse all releases &amp; changelog →"
+          >
+            查看全部历史版本与更新日志 →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>© 2026 值物 · WorthIt</div>
+      <div class="footer-links">
+        <a href="https://github.com/qim777/worthitem" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/qim777/worthitem/releases/latest" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/qim777/worthitem/issues" target="_blank" rel="noopener" data-zh="问题反馈" data-en="Issues">问题反馈</a>
+        <a href="privacy.html" data-zh="隐私政策" data-en="Privacy Policy">隐私政策</a>
+        <a href="terms.html" data-zh="用户协议" data-en="Terms of Service">用户协议</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

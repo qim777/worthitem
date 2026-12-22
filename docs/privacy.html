@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <title>隐私政策 · Privacy Policy — 值物 WorthIt</title>
+  <meta name="description" content="值物（WorthIt）应用隐私政策 — 说明本地数据存储、可选云同步、设备权限与用户数据权利。" />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand-link" href="./">
+        <img class="brand-icon" src="assets/app-icon.png" width="30" height="30" alt="" />
+        <span>值物</span>
+        <span class="brand-sub">WorthIt</span>
+      </a>
+      <div class="nav-actions">
+        <a class="icon-btn" href="./" data-zh="← 返回官网" data-en="← Home">← 返回官网</a>
+        <a class="icon-btn" href="terms.html" data-zh="用户协议" data-en="Terms">用户协议</a>
+        <button type="button" class="icon-btn" data-lang-toggle aria-label="Switch to English">EN</button>
+        <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="切换浅色或深色主题">
+          <span class="icon-sun" aria-hidden="true">☀</span>
+          <span class="icon-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap legal-shell">
+    <article class="legal-card" data-lang-block="zh">
+      <h1>隐私政策</h1>
+      <p class="legal-meta">更新日期：2026 年 7 月 14 日 · 生效日期：2026 年 7 月 14 日 · 适用版本：值物（WorthIt）</p>
+
+      <p>本政策说明值物（WorthIt）处理个人信息的方式。我们遵循最小必要原则，并将非必要的网络服务与权限放在您同意或主动启用之后。</p>
+
+      <h2>一、处理的信息</h2>
+      <ul>
+        <li><strong>账号信息</strong>：当您主动注册或登录时处理邮箱地址、账号标识和认证状态。</li>
+        <li><strong>用户内容</strong>：您录入的资产、订阅、使用记录、比价记录、个人资料，以及主动选择的图片或备份内容。</li>
+        <li><strong>偏好与诊断信息</strong>：主题、提醒、背景和其他本地设置；为排查故障所必需的应用版本、设备系统等基础信息。</li>
+      </ul>
+
+      <h2>二、使用目的</h2>
+      <ul>
+        <li>提供本地记录、统计、提醒、账号认证、同步和备份功能；</li>
+        <li>保存您的设置并保障账号与数据安全；</li>
+        <li>响应反馈、处理故障并改进服务稳定性；</li>
+        <li>在您主动检查时提供版本更新信息。</li>
+      </ul>
+
+      <h2>三、存储与传输</h2>
+      <p>未启用云功能的数据默认保存在设备本地。登录并使用云同步时，相关账号和业务数据会传输至当前地区版本配置的云服务。配置 WebDAV 等第三方备份时，数据会按您的指令发送至您指定的服务。</p>
+
+      <h2>四、第三方服务</h2>
+      <p>本应用在您主动启用云端能力时使用 Supabase 提供账号认证、云端同步和公告能力，并在您主动使用时访问系统通知、图片选择、WebDAV 或 GitHub Releases 版本更新检查服务。</p>
+
+      <h2>五、设备权限</h2>
+      <p>通知权限仅在您开启提醒或发送测试通知时申请；图片/相机访问仅在您主动选择或拍摄图片时使用。拒绝非必要权限不会影响其他本地功能。</p>
+
+      <h2>六、保存期限与您的权利</h2>
+      <p>本地数据会保留至您删除、清除应用数据或卸载应用。您可以在应用内「我的数据与账号」随时导出完整 JSON 本地数据，或提交云端账号彻底删除请求（删除后将清除云端关联数据与认证记录）。</p>
+
+      <h2>七、未成年人</h2>
+      <p>本应用不面向不具备相应民事行为能力的未成年人提供账号服务。监护人发现相关信息被不当处理时，可通过下方联系方式联系我们。</p>
+
+      <h2>八、安全与变更</h2>
+      <p>我们采取与风险相适应的措施保护数据，但任何系统都无法保证绝对安全。政策发生重要变化时，会在应用内提示并按需要重新征得同意。</p>
+
+      <h2>九、联系我们</h2>
+      <p>如对本隐私政策有疑问或需行使数据权利，请通过 <a href="https://github.com/qim777/worthitem/issues" style="color: var(--brand);">GitHub Issues</a> 或 QQ <code>1081589315</code> 联系我们。</p>
+    </article>
+
+    <article class="legal-card" data-lang-block="en" hidden>
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">Updated: July 14, 2026 · Effective: July 14, 2026 · WorthIt</p>
+
+      <p>This Policy explains how WorthIt handles personal data. Non-essential network services and permissions are deferred until you accept or intentionally enable them.</p>
+
+      <h2>1. Data processed</h2>
+      <ul>
+        <li><strong>Account data</strong>: your email address, account identifier, and authentication state when you register or sign in.</li>
+        <li><strong>Content you provide</strong>: assets, subscriptions, usage and comparison records, profile details, selected images, and backups.</li>
+        <li><strong>Preferences and diagnostics</strong>: local settings and limited diagnostic information needed to troubleshoot failures and identify the app and operating-system version.</li>
+      </ul>
+
+      <h2>2. Purposes</h2>
+      <p>Data is processed to provide local records, calculations, reminders, authentication, sync and backup; preserve settings; secure accounts; respond to feedback; and check for updates when you request it.</p>
+
+      <h2>3. Storage and transfers</h2>
+      <p>Data remains on your device unless you enable a network feature. Account and sync data is sent to the cloud service configured for the Global version. Data is sent to a WebDAV or other backup provider only when you configure and use that provider.</p>
+
+      <h2>4. Service providers</h2>
+      <p>The app may use Supabase for authentication, sync, and announcements, plus platform notification and image-selection services, WebDAV providers, and GitHub Releases update checks that you choose to use.</p>
+
+      <h2>5. Permissions</h2>
+      <p>Notification permission is requested only when you enable reminders or send a test notification. Photo library and camera access are used only after you choose an image-related action. Refusing an optional permission does not disable unrelated features.</p>
+
+      <h2>6. Retention and your choices</h2>
+      <p>Local data remains until you delete it, clear app data, or uninstall the app. You can export your full local dataset as JSON or permanently delete your cloud account directly inside the app under Account &amp; Data.</p>
+
+      <h2>7. Children</h2>
+      <p>The account service is not directed to children who cannot legally consent under applicable law. A parent or guardian may contact us to report inappropriate processing.</p>
+
+      <h2>8. Security and changes</h2>
+      <p>Reasonable safeguards are used, but no system can guarantee absolute security. Material changes will be presented in the app and may require renewed acceptance.</p>
+
+      <h2>9. Contact</h2>
+      <p>For privacy questions or data rights requests, please open an issue at <a href="https://github.com/qim777/worthitem/issues" style="color: var(--brand);">github.com/qim777/worthitem/issues</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>© 2026 值物 · WorthIt</div>
+      <div class="footer-links">
+        <a href="./" data-zh="产品官网" data-en="Home">产品官网</a>
+        <a href="terms.html" data-zh="用户协议" data-en="Terms of Service">用户协议</a>
+        <a href="https://github.com/qim777/worthitem" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
