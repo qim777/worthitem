@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qim777.github.io/worthitem/sitemap.xml

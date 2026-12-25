@@ -1,0 +1,33 @@
+{
+  "tag_name": "1.31.0",
+  "name": "值物 WorthIt 1.31.0",
+  "published_at": "2026-12-22T04:03:53Z",
+  "html_url": "https://github.com/qim777/worthitem/releases/tag/1.31.0",
+  "assets": [
+    {
+      "name": "app-arm64-v8a-global-release.apk",
+      "size": 27740316,
+      "browser_download_url": "https://github.com/qim777/worthitem/releases/download/1.31.0/app-arm64-v8a-global-release.apk"
+    },
+    {
+      "name": "app-global-release.apk",
+      "size": 73903870,
+      "browser_download_url": "https://github.com/qim777/worthitem/releases/download/1.31.0/app-global-release.apk"
+    },
+    {
+      "name": "app-armeabi-v7a-global-release.apk",
+      "size": 25673324,
+      "browser_download_url": "https://github.com/qim777/worthitem/releases/download/1.31.0/app-armeabi-v7a-global-release.apk"
+    },
+    {
+      "name": "app-x86_64-global-release.apk",
+      "size": 29420696,
+      "browser_download_url": "https://github.com/qim777/worthitem/releases/download/1.31.0/app-x86_64-global-release.apk"
+    },
+    {
+      "name": "WorthIt-1.31.0-windows-x64.zip",
+      "size": 17271919,
+      "browser_download_url": "https://github.com/qim777/worthitem/releases/download/1.31.0/WorthIt-1.31.0-windows-x64.zip"
+    }
+  ]
+}

@@ -25,8 +25,36 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://qim777.github.io/worthitem/" />
   <meta property="og:image" content="https://qim777.github.io/worthitem/assets/shots/desktop-assets-light.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="值物 WorthIt — 看见每一件物品的真实成本" />
+  <meta
+    name="twitter:description"
+    content="本地优先的个人资产清单、多币种订阅管家、三段式速比价工作台与 Windows 桌面端。"
+  />
+  <meta name="twitter:image" content="https://qim777.github.io/worthitem/assets/shots/desktop-assets-light.png" />
+  <link rel="canonical" href="https://qim777.github.io/worthitem/" />
   <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <link rel="stylesheet" href="css/site.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "值物 WorthIt",
+      "alternateName": "WorthIt",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Android, Windows",
+      "softwareVersion": "1.31.0",
+      "url": "https://qim777.github.io/worthitem/",
+      "downloadUrl": "https://github.com/qim777/worthitem/releases/latest",
+      "image": "https://qim777.github.io/worthitem/assets/shots/desktop-assets-light.png",
+      "description": "Local-first personal asset TCO & ROI tracker, multi-currency subscription manager, and three-mode price comparator for Android and Windows.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-zh="跳至正文" data-en="Skip to content">跳至正文</a>
@@ -118,29 +146,34 @@
 
         <div class="hero-stage">
           <div class="device-desktop">
-            <img
-              src="assets/shots/desktop-assets-light.png"
-              width="1280"
-              height="800"
-              fetchpriority="high"
-              alt="值物 Windows 桌面端资产清单工作台界面"
-            />
+            <picture>
+              <source srcset="assets/shots/desktop-assets-light.webp" type="image/webp" />
+              <img
+                src="assets/shots/desktop-assets-light.png"
+                width="1280"
+                height="800"
+                fetchpriority="high"
+                alt="值物 Windows 桌面端资产清单工作台界面"
+              />
+            </picture>
           </div>
           <div class="device-mobile-overlay">
-            <img
-              src="assets/shots/mobile-assets-light.png"
-              width="390"
-              height="844"
-              fetchpriority="high"
-              alt="值物移动端资产清单首页界面"
-            />
+            <picture>
+              <source srcset="assets/shots/mobile-assets-light.webp" type="image/webp" />
+              <img
+                src="assets/shots/mobile-assets-light.png"
+                width="390"
+                height="844"
+                alt="值物移动端资产清单首页界面"
+              />
+            </picture>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Feature 1: Asset TCO & Lifecycle -->
-    <section class="band" id="assets">
+    <section class="band band-deferred" id="assets">
       <div class="wrap split-grid">
         <div class="split-copy">
           <div class="section-kicker" data-zh="01 · 资产清单与 TCO" data-en="01 · Asset TCO &amp; ROI">01 · 资产清单与 TCO</div>
@@ -177,20 +210,24 @@
         </div>
         <div class="split-visual phone-stage">
           <div class="phone-frame">
-            <img
-              src="assets/shots/mobile-asset-detail.png"
-              width="390"
-              height="844"
-              loading="lazy"
-              alt="值物资产详情页，展示总投入 TCO、回本进度与衍生支出明细"
-            />
+            <picture>
+              <source srcset="assets/shots/mobile-asset-detail.webp" type="image/webp" />
+              <img
+                src="assets/shots/mobile-asset-detail.png"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+                alt="值物资产详情页，展示总投入 TCO、回本进度与衍生支出明细"
+              />
+            </picture>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Feature 2: Subscriptions -->
-    <section class="band" id="subscriptions">
+    <section class="band band-deferred" id="subscriptions">
       <div class="wrap split-grid reverse">
         <div class="split-copy">
           <div class="section-kicker" data-zh="02 · 订阅管家" data-en="02 · Subscriptions">02 · 订阅管家</div>
@@ -227,20 +264,24 @@
         </div>
         <div class="split-visual phone-stage">
           <div class="phone-frame">
-            <img
-              src="assets/shots/mobile-subscriptions.png"
-              width="390"
-              height="844"
-              loading="lazy"
-              alt="值物订阅管理页，展示月度固定支出、多币种折算与即将到期提醒"
-            />
+            <picture>
+              <source srcset="assets/shots/mobile-subscriptions.webp" type="image/webp" />
+              <img
+                src="assets/shots/mobile-subscriptions.png"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+                alt="值物订阅管理页，展示月度固定支出、多币种折算与即将到期提醒"
+              />
+            </picture>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Feature 3: Quick Compare & Purchasing Power -->
-    <section class="band" id="compare">
+    <section class="band band-deferred" id="compare">
       <div class="wrap split-grid">
         <div class="split-copy">
           <div class="section-kicker" data-zh="03 · 三段式比价工作台" data-en="03 · Smart Compare Workbench">03 · 三段式比价工作台</div>
@@ -277,29 +318,37 @@
         </div>
         <div class="split-visual phone-pair">
           <div class="phone-frame">
-            <img
-              src="assets/shots/mobile-quick-compare.png"
-              width="390"
-              height="844"
-              loading="lazy"
-              alt="值物临时速比价界面，展示最划算结论卡片与券减赠品折算"
-            />
+            <picture>
+              <source srcset="assets/shots/mobile-quick-compare.webp" type="image/webp" />
+              <img
+                src="assets/shots/mobile-quick-compare.png"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+                alt="值物临时速比价界面，展示最划算结论卡片与券减赠品折算"
+              />
+            </picture>
           </div>
           <div class="phone-frame offset">
-            <img
-              src="assets/shots/mobile-compare-power.png"
-              width="390"
-              height="844"
-              loading="lazy"
-              alt="值物购买力比价界面，展示预算换算成工时、股票、黄金与饮品"
-            />
+            <picture>
+              <source srcset="assets/shots/mobile-compare-power.webp" type="image/webp" />
+              <img
+                src="assets/shots/mobile-compare-power.png"
+                width="390"
+                height="844"
+                loading="lazy"
+                decoding="async"
+                alt="值物购买力比价界面，展示预算换算成工时、股票、黄金与饮品"
+              />
+            </picture>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Feature 4: Dark Band — Insights + Windows Desktop Workbench -->
-    <section class="band band-dark" id="desktop">
+    <section class="band band-dark band-deferred" id="desktop">
       <div class="wrap">
         <div class="split-grid" style="margin-bottom: clamp(3rem, 7dvh, 5rem);">
           <div class="split-copy">
@@ -339,31 +388,39 @@
           </div>
           <div class="split-visual phone-stage">
             <div class="phone-frame">
-              <img
-                src="assets/shots/mobile-insights-dark.png"
-                width="390"
-                height="844"
-                loading="lazy"
-                alt="值物深色模式洞察日历与高频使用分析界面"
-              />
+              <picture>
+                <source srcset="assets/shots/mobile-insights-dark.webp" type="image/webp" />
+                <img
+                  src="assets/shots/mobile-insights-dark.png"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                  decoding="async"
+                  alt="值物深色模式洞察日历与高频使用分析界面"
+                />
+              </picture>
             </div>
           </div>
         </div>
 
         <div class="desktop-showcase-frame">
-          <img
-            src="assets/shots/desktop-compare-dark.png"
-            width="1280"
-            height="800"
-            loading="lazy"
-            alt="值物 Windows 桌面端深色双栏速比价工作台"
-          />
+          <picture>
+            <source srcset="assets/shots/desktop-compare-dark.webp" type="image/webp" />
+            <img
+              src="assets/shots/desktop-compare-dark.png"
+              width="1280"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              alt="值物 Windows 桌面端深色双栏速比价工作台"
+            />
+          </picture>
         </div>
       </div>
     </section>
 
     <!-- Privacy & Trust -->
-    <section class="band" id="privacy">
+    <section class="band band-deferred" id="privacy">
       <div class="wrap">
         <div class="section-header-center">
           <div class="section-kicker" data-zh="05 · 隐私与工程规范" data-en="05 · Local-First &amp; Privacy">05 · 隐私与工程规范</div>
@@ -437,7 +494,7 @@
     </section>
 
     <!-- Download Center -->
-    <section class="band" id="download">
+    <section class="band band-deferred" id="download">
       <div class="wrap">
         <div class="section-header-center">
           <div class="section-kicker" data-zh="06 · 获取安装包" data-en="06 · Download">06 · 获取安装包</div>
@@ -462,39 +519,39 @@
             </div>
 
             <div class="asset-list">
-              <a id="dl-arm64" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+              <a id="dl-arm64" class="asset-row" href="https://github.com/qim777/worthitem/releases/download/1.31.0/app-arm64-v8a-global-release.apk">
                 <div class="asset-info">
                   <div class="asset-name">
                     <span>ARM64 (arm64-v8a)</span>
                     <span class="badge" data-zh="主流手机推荐" data-en="Recommended">主流手机推荐</span>
                   </div>
-                  <div class="asset-meta tabular" data-asset-size>app-arm64-v8a-global-release.apk</div>
+                  <div class="asset-meta tabular" data-asset-size>app-arm64-v8a-global-release.apk · 26.5 MB</div>
                 </div>
                 <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
               </a>
 
-              <a id="dl-universal" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+              <a id="dl-universal" class="asset-row" href="https://github.com/qim777/worthitem/releases/download/1.31.0/app-global-release.apk">
                 <div class="asset-info">
                   <div class="asset-name" data-zh="全架构通用包 (Universal)" data-en="Universal APK (All ABIs)">
                     全架构通用包 (Universal)
                   </div>
-                  <div class="asset-meta tabular" data-asset-size>app-global-release.apk</div>
+                  <div class="asset-meta tabular" data-asset-size>app-global-release.apk · 70.5 MB</div>
                 </div>
                 <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
               </a>
 
-              <a id="dl-v7a" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+              <a id="dl-v7a" class="asset-row" href="https://github.com/qim777/worthitem/releases/download/1.31.0/app-armeabi-v7a-global-release.apk">
                 <div class="asset-info">
                   <div class="asset-name">ARMv7 (armeabi-v7a)</div>
-                  <div class="asset-meta tabular" data-asset-size>app-armeabi-v7a-global-release.apk</div>
+                  <div class="asset-meta tabular" data-asset-size>app-armeabi-v7a-global-release.apk · 24.5 MB</div>
                 </div>
                 <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
               </a>
 
-              <a id="dl-x64" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+              <a id="dl-x64" class="asset-row" href="https://github.com/qim777/worthitem/releases/download/1.31.0/app-x86_64-global-release.apk">
                 <div class="asset-info">
                   <div class="asset-name">x86_64 (Emulator / Tablet)</div>
-                  <div class="asset-meta tabular" data-asset-size>app-x86_64-global-release.apk</div>
+                  <div class="asset-meta tabular" data-asset-size>app-x86_64-global-release.apk · 28.1 MB</div>
                 </div>
                 <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
               </a>
@@ -508,7 +565,7 @@
             </div>
 
             <div class="asset-list">
-              <a id="dl-win" class="asset-row" href="https://github.com/qim777/worthitem/releases/latest">
+              <a id="dl-win" class="asset-row" href="https://github.com/qim777/worthitem/releases/download/1.31.0/WorthIt-1.31.0-windows-x64.zip">
                 <div class="asset-info">
                   <div class="asset-name">
                     <span data-zh="Windows x64 绿色便携版 (.zip)" data-en="Windows x64 Portable (.zip)">
@@ -516,7 +573,7 @@
                     </span>
                     <span class="badge emerald" data-zh="免安装" data-en="Portable">免安装</span>
                   </div>
-                  <div class="asset-meta tabular" data-asset-size>WorthIt-1.31.0-windows-x64.zip</div>
+                  <div class="asset-meta tabular" data-asset-size>WorthIt-1.31.0-windows-x64.zip · 16.5 MB</div>
                 </div>
                 <span class="asset-dl" data-zh="下载 →" data-en="Download →">下载 →</span>
               </a>

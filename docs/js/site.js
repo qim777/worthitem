@@ -4,6 +4,8 @@
   const REPO = 'qim777/worthitem';
   const RELEASES_PAGE = `https://github.com/${REPO}/releases/latest`;
   const FALLBACK_VERSION = 'v1.31.0';
+  const CACHE_KEY = 'worthit-latest-release-v1';
+  const CACHE_TTL_MS = 10 * 60 * 1000;
 
   // ── 1. Color Scheme Toggle (Modern Web Guidance two-state override) ──
   const schemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -91,7 +93,7 @@
     btn.addEventListener('click', () => applyLang(currentLang === 'zh' ? 'en' : 'zh'));
   });
 
-  // ── 3. OS Detection + Live GitHub Releases Sync ──────────────────────
+  // ── 3. OS Detection + Cached / Fallback GitHub Releases Sync ─────────
   const ua = navigator.userAgent || '';
   const detectedOS = /Android/i.test(ua)
     ? 'android'
@@ -109,6 +111,27 @@
 
   function findAsset(assets, matcher) {
     return (assets || []).find((a) => matcher(a.name || ''));
+  }
+
+  function readCachedRelease() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.savedAt !== 'number' || !parsed.data) return null;
+      if (Date.now() - parsed.savedAt > CACHE_TTL_MS) return null;
+      return parsed.data;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCachedRelease(data) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+    } catch {
+      // ignore storage quota errors
+    }
   }
 
   function updateHeroCtaCopy() {
@@ -141,6 +164,9 @@
   }
 
   function hydrateDownloadCards(release) {
+    if (!release) return;
+    latestRelease = release;
+
     const tag = release?.tag_name || FALLBACK_VERSION;
     const versionLabel = tag.startsWith('v') ? tag : `v${tag}`;
     const published = release?.published_at
@@ -182,17 +208,43 @@
     updateHeroCtaCopy();
   }
 
+  async function fetchStaticFallback() {
+    try {
+      const resp = await fetch('latest.json', { priority: 'low' });
+      if (!resp.ok) return null;
+      return await resp.json();
+    } catch {
+      return null;
+    }
+  }
+
   async function fetchLatestRelease() {
     if (!document.getElementById('download')) return;
+
+    const cached = readCachedRelease();
+    if (cached) {
+      hydrateDownloadCards(cached);
+      return;
+    }
+
+    const staticFallback = await fetchStaticFallback();
+    if (staticFallback) {
+      hydrateDownloadCards(staticFallback);
+    }
+
     try {
       const resp = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
         headers: { Accept: 'application/vnd.github+json' },
+        priority: 'low',
       });
       if (!resp.ok) return;
-      latestRelease = await resp.json();
-      hydrateDownloadCards(latestRelease);
+      const live = await resp.json();
+      if (live && live.tag_name) {
+        writeCachedRelease(live);
+        hydrateDownloadCards(live);
+      }
     } catch {
-      // Keep static /releases/latest fallback silently
+      // Keep cached / static latest.json / static HTML direct links silently
     }
   }
 

@@ -134,6 +134,10 @@ body {
   overflow-x: clip;
 }
 
+picture {
+  display: block;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -940,6 +944,12 @@ button {
   .brand-sub {
     display: none;
   }
+}
+
+/* Below-the-fold rendering deferral (Modern Web Guidance) */
+.band-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 680px;
 }
 
 /* Entrance motion respects prefers-reduced-motion */
